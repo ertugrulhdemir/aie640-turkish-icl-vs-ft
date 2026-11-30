@@ -1,0 +1,35 @@
+[project]
+name = "trcls"
+version = "0.1.0"
+description = "AIE640 project: when does fine-tuning beat prompting for Turkish text classification?"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    "torch>=2.6",
+    "transformers>=4.50",
+    "peft>=0.14",
+    "accelerate>=1.2",
+    "bitsandbytes>=0.45",
+    "scikit-learn>=1.5",
+    "pandas>=2.2",
+    "pyarrow>=17",
+    "mlflow>=2.16",
+    "tqdm>=4.66",
+    "scipy>=1.13",
+    "tabulate>=0.9",
+]
+
+# CUDA 12.6 build of PyTorch (RTX 3070). `uv sync` on the GPU machine creates uv.lock.
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trcls"]
